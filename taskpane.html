@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Assistant IA</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/Office.js"></script>
+  <style>
+    body { font-family: Segoe UI, sans-serif; padding: 12px; font-size: 13px; background:#fff; }
+    h3 { color: #0078d4; margin-bottom: 8px; }
+    label { font-weight: bold; display: block; margin-top: 8px; }
+    input, textarea, select {
+      width: 100%; padding: 6px; margin-top: 4px;
+      box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;
+    }
+    textarea { height: 70px; resize: vertical; }
+    button {
+      background: #0078d4; color: white; border: none;
+      padding: 8px; border-radius: 4px; cursor: pointer;
+      margin-top: 6px; width: 100%; font-size: 13px;
+    }
+    button:hover { background: #005fa3; }
+    #result {
+      margin-top: 10px; padding: 10px; background: #f0f4fa;
+      border-left: 3px solid #0078d4; border-radius: 4px;
+      white-space: pre-wrap; font-size: 12px; min-height: 40px;
+    }
+    #copy-btn { background: #107c10; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h3>🤖 Assistant IA Outlook</h3>
+
+  <label>🔑 Clé API OpenAI :</label>
+  <input type="password" id="apiKey" placeholder="sk-..." />
+
+  <label>🎯 Action :</label>
+  <select id="action">
+    <option value="resumer">Résumer l'email</option>
+    <option value="repondre">Générer une réponse</option>
+    <option value="traduire">Traduire en français</option>
+    <option value="extraire">Extraire infos clés (dates, refs, contacts)</option>
+    <option value="custom">Instruction personnalisée</option>
+  </select>
+
+  <div id="custom-block" style="display:none">
+    <label>✏️ Instruction :</label>
+    <textarea id="customPrompt">Votre instruction ici...</textarea>
+  </div>
+
+  <button onclick="executer()">▶ Exécuter</button>
+
+  <div id="result">Le résultat apparaîtra ici...</div>
+  <button id="copy-btn" onclick="copier()">📋 Copier le résultat</button>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
